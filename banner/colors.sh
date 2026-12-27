@@ -6,8 +6,8 @@
 
 PLOX_LOGO_HEX="3ff58f"   # verde  — el logo (logo.txt; sale solo con PLOX_BANNER_LOGO=1)
 # Título PLOXEM: un hex por renglón, verde → celeste. Es el degradé del menú de
-# arranque de WezTerm (wezterm/arranque.ps1) con los colores de "Hacker Green".
-PLOX_TITLE_GRADIENT=(3ff58f 6effb0 6effb0 4dffda 4dffda 00ffcc)
+# arranque de WezTerm (wezterm/arranque.ps1) con los colores de "Matrix Black" (su tema).
+PLOX_TITLE_GRADIENT=(33ff66 66ff99 66ff99 7dffe4 7dffe4 4dffd4)
 
 # plox_fg RRGGBB  → emite la secuencia truecolor de foreground para ese hex.
 plox_fg() {
