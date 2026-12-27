@@ -444,9 +444,16 @@ config.enable_scroll_bar = false
 config.scrollback_lines = 50000
 
 --------------------------------------------------
--- WSL
+-- Arranque: menú estilo GRUB (.wezterm-arranque.ps1, al lado de este archivo)
 --------------------------------------------------
-config.default_prog = { "wsl.exe", "--cd", "~" }
+-- Cada pestaña nueva pregunta qué abrir: Linux, PowerShell, VPS, CMD (0 = editar el menú). Sin tocar nada, a los
+-- 5 s abre la primera. En un split sale sin el cartel (PLOX_NOGREET). Si falta el .ps1, Linux como siempre.
+local ARRANQUE = wezterm.home_dir .. "\\.wezterm-arranque.ps1"
+if IS_WINDOWS and file_exists(ARRANQUE) then
+  config.default_prog = { "powershell.exe", "-NoLogo", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", ARRANQUE }
+else
+  config.default_prog = { "wsl.exe", "--cd", "~" }
+end
 
 --------------------------------------------------
 -- Atajos

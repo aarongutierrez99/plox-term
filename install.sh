@@ -77,6 +77,7 @@ install_wezterm(){
   [[ -n "$wh" ]] || { warn "No encontré el home de Windows; copiá wezterm/wezterm.lua a mano"; return; }
   backup "$wh/.wezterm.lua"
   cp "$REPO_DIR/wezterm/wezterm.lua" "$wh/.wezterm.lua" && ok "wezterm.lua → $wh/.wezterm.lua"
+  cp "$REPO_DIR/wezterm/arranque.ps1" "$wh/.wezterm-arranque.ps1" && ok "menú de arranque → $wh/.wezterm-arranque.ps1"
 }
 
 # -------------------------------------------------------------------- font ---
