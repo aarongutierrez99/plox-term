@@ -1,7 +1,9 @@
 #!/usr/bin/env bash
 # plox-term · banner/banner.sh
-# Pinta el logo (logo.txt) en verde de marca y el título PLOXEM (title.txt) en
-# rojo, con un "cascade reveal" tipo secuencia de arranque hacker.
+# Pinta el título PLOXEM (title.txt) con el degradé verde → celeste del menú de
+# arranque de WezTerm, con un "cascade reveal" tipo secuencia de arranque hacker.
+# El logo (logo.txt) sale arriba solo con PLOX_BANNER_LOGO=1. En una terminal más
+# angosta que el título (el celu) no pinta nada: cortado se vería roto.
 # Lee los .txt: editás el arte ahí, no acá.
 #
 # Velocidad (sin sacrificar el arranque):
@@ -61,8 +63,22 @@ print_block(){
   printf '%s' "$PLOX_RESET"
 }
 
+# Ancho: el renglón más largo del título + la sangría de 2.
+_ancho=0
+while IFS= read -r line || [[ -n "$line" ]]; do (( ${#line} > _ancho )) && _ancho=${#line}; done < "$TITLE"
+_cols="$(tput cols 2>/dev/null || echo 80)"
+(( _cols >= _ancho + 2 )) || exit 0
+
 printf '\n'
-print_block "$LOGO"  "$PLOX_LOGO_HEX"
-printf '\n\n'                 # 2 líneas en blanco entre logo y título
-print_block "$TITLE" "$PLOX_TITLE_HEX"
-printf '\n'
+if [[ "${PLOX_BANNER_LOGO:-0}" == 1 ]]; then
+  print_block "$LOGO" "$PLOX_LOGO_HEX"
+  printf '\n\n'               # 2 líneas en blanco entre logo y título
+fi
+_i=0
+while IFS= read -r line || [[ -n "$line" ]]; do
+  plox_fg "${PLOX_TITLE_GRADIENT[_i]:-${PLOX_TITLE_GRADIENT[-1]}}"
+  printf '  %s\n' "$line"
+  _nap "$DELAY"
+  _i=$((_i + 1))
+done < "$TITLE"
+printf '%s\n' "$PLOX_RESET"

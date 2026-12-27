@@ -136,7 +136,7 @@ if [[ -r "$_fsh" ]]; then
 fi
 unset _f _fsh
 
-# --- Bienvenida: banner (logo verde + PLOXEM rojo) --------------------------
+# --- Bienvenida: banner (PLOXEM verde → celeste, como el menú de WezTerm) ---
 # Repo raíz, resuelto desde este mismo archivo (es un symlink → repo).
 _plox_repo="${${(%):-%x}:A:h:h}"
 [[ -d "$_plox_repo/banner" ]] || _plox_repo="$HOME/plox-term"

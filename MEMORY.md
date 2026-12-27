@@ -93,6 +93,7 @@ Nota Windows: el **blur acrílico** (`win32_system_backdrop`) se **desactiva al 
 
 ## 7. Banner de bienvenida
 
+- **Desde el 26/12 el banner es solo el título PLOXEM** con el degradé del menú de arranque de WezTerm (el logo, con `PLOX_BANNER_LOGO=1`); en una terminal angosta no sale.
 - `banner/banner.sh` **lee** `logo.txt` y `title.txt` — el arte se edita en los `.txt`, no en el script. Los hex viven en `banner/colors.sh` y son **fijos** (identidad de marca): a diferencia del resto del entorno, **no** siguen el tema.
 - **Sale una sola vez por sesión.** El zshrc saluda solo si la shell es interactiva, con TTY y sin `PLOX_NOGREET`; después **exporta** esa marca, así subshells y `exec zsh` quedan mudos. Los **splits** la reciben inyectada desde `wezterm.lua` (`SplitHorizontal`/`SplitVertical` con `set_environment_variables`) — por eso una ventana o pestaña nueva sí saluda y el split no.
 - **Animación** en cascada (línea por línea), sin `sleep` ni un fork por línea. Se apaga con `PLOX_BANNER_ANIM=none` y se regula con `PLOX_BANNER_DELAY`. En pipe/no-TTY imprime instantáneo, así no ensucia ni demora los scripts.

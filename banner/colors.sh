@@ -1,11 +1,13 @@
 #!/usr/bin/env bash
 # plox-term · banner/colors.sh
-# Colores de MARCA del banner. Son FIJOS a propósito: la identidad (logo verde,
-# título rojo) no sigue el tema de WezTerm — al revés que el resto del entorno,
-# que sí es color-por-rol sobre ANSI. Un solo lugar donde tocar los hex.
+# Colores de MARCA del banner. Son FIJOS a propósito: la identidad no sigue el
+# tema de WezTerm — al revés que el resto del entorno, que sí es color-por-rol
+# sobre ANSI. Un solo lugar donde tocar los hex.
 
-PLOX_LOGO_HEX="3ff58f"   # verde  — el logo (logo.txt)
-PLOX_TITLE_HEX="ff5555"  # rojo   — el título PLOXEM (title.txt)
+PLOX_LOGO_HEX="3ff58f"   # verde  — el logo (logo.txt; sale solo con PLOX_BANNER_LOGO=1)
+# Título PLOXEM: un hex por renglón, verde → celeste. Es el degradé del menú de
+# arranque de WezTerm (wezterm/arranque.ps1) con los colores de "Hacker Green".
+PLOX_TITLE_GRADIENT=(3ff58f 6effb0 6effb0 4dffda 4dffda 00ffcc)
 
 # plox_fg RRGGBB  → emite la secuencia truecolor de foreground para ese hex.
 plox_fg() {
